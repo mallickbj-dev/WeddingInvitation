@@ -234,6 +234,20 @@
   }
   .sheet:not(.open) .back { display: none; }
 
+
+  /* ================= Music ================= */
+  .music {
+    position: fixed; z-index: 40; left: max(14px, calc(50% - 240px + 14px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold);
+    background: var(--red); color: var(--cream); display: none; place-items: center; padding: 0;
+    box-shadow: 0 6px 12px var(--shadow);
+  }
+  .music.show { display: grid; }
+  .music:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .music .off { display: none; }
+  .music[aria-pressed="false"] .on { display: none; }
+  .music[aria-pressed="false"] .off { display: block; }
+
   @media (max-width: 380px) {
     .sheet-body { padding: 48px 34px 120px; }
     .arch { width: 96px; }
@@ -459,6 +473,12 @@
   </div>
 </div>
 
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button class="music" id="music" type="button" aria-pressed="true" aria-label="গান বন্ধ করুন (Mute music)">
+  <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+</button>
+
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -469,12 +489,42 @@
     return s.replace(/\d/g, function (d) { return BN.charAt(d); });
   }
 
+
+  // Background music: plays music.mp3 (same folder), started by the tap on the seal
+  var bgm = $('bgm');
+  var musicBtn = $('music');
+  var musicOn = true, musicBroken = false;
+  function setMusicUI() {
+    musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', musicOn ? 'গান বন্ধ করুন (Mute music)' : 'গান চালু করুন (Play music)');
+  }
+  function hideMusic() { musicBroken = true; musicBtn.classList.remove('show'); }
+  bgm.volume = 0.8;
+  bgm.addEventListener('error', hideMusic);
+  function startMusic() {
+    if (musicBroken || bgm.error) { hideMusic(); return; }
+    musicOn = true; setMusicUI();
+    musicBtn.classList.add('show');
+    var pr = bgm.play();
+    if (pr && pr.catch) pr.catch(function (err) {
+      if (err && err.name === 'NotSupportedError') { hideMusic(); return; }
+      musicOn = false; setMusicUI();
+    });
+  }
+  musicBtn.addEventListener('click', function () {
+    if (musicBroken) return;
+    musicOn = !musicOn; setMusicUI();
+    if (musicOn) { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    else bgm.pause();
+  });
+
   // Envelope -> scene
   var gate = $('gate'), env = $('env'), scene = $('scene');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function showScene() { scene.classList.add('show'); window.scrollTo(0, 0); }
   function openEnvelope() {
     if (env.classList.contains('open')) return;
+    startMusic();
     env.classList.add('open');
     if (reduce) { gate.classList.add('removed'); showScene(); return; }
     setTimeout(function () { gate.classList.add('fade'); showScene(); }, 850);
