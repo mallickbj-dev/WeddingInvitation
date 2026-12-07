@@ -248,13 +248,35 @@
   .music[aria-pressed="false"] .on { display: none; }
   .music[aria-pressed="false"] .off { display: block; }
 
+
+  /* ================= Profession animations (intro page) ================= */
+  .side { position: relative; }
+  .mini { position: relative; height: 206px; margin: 6px 0 4px; }
+  .mascot { position: absolute; left: calc(50% - 56px); top: 0; width: 112px; }
+  .mascot svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+  .fi { position: absolute; width: 34px; height: 34px; animation: float var(--d, 4s) ease-in-out var(--delay, 0s) infinite; }
+  .fi svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(var(--r, -7deg)); }
+    50% { transform: translate(var(--x, 4px), -11px) rotate(calc(var(--r, -7deg) * -1)); }
+  }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s ease-in-out infinite; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out var(--delay, 0s) infinite; }
+  @keyframes twinkle { 0%, 100% { transform: scale(.5) rotate(0); opacity: .5; } 50% { transform: scale(1.1) rotate(25deg); opacity: 1; } }
+  .join { display: flex; justify-content: center; margin: -10px 0 10px; }
+  .join svg { width: 40px; height: 40px; animation: beatheart 1.4s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(125,12,18,.35)); }
+  @keyframes beatheart { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.18); } 40% { transform: scale(1); } 60% { transform: scale(1.12); } }
+  #introSheet:not(.open) * { animation-play-state: paused !important; }
+
   @media (max-width: 380px) {
     .sheet-body { padding: 48px 34px 120px; }
     .arch { width: 96px; }
     .couple { width: 170px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .seal, .flame { animation: none; }
+    .seal, .flame, .mascot, .fi, .eye, .twinkle, .join svg { animation: none; }
     .env-flap, .gate, .sheet, .js .scene { transition: none; }
   }
 </style>
@@ -433,12 +455,163 @@
       <h2 class="title display" id="introTitle">আমাদের পরিচয়</h2>
       <div class="side">
         <h3 class="display">কন্যা পক্ষ</h3>
+        <div class="mini" aria-hidden="true">
+          <div class="mascot">
+            <svg viewBox="0 -14 120 204">
+              <ellipse cx="60" cy="184" rx="30" ry="4.5" fill="#000" opacity=".25"/>
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.8s" begin="0s" repeatCount="indefinite"/>
+                <ellipse cx="47" cy="181" rx="9" ry="4.5" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                <ellipse cx="73" cy="181" rx="9" ry="4.5" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                <path d="M38 114 H82 L92 176 H28Z" fill="#b3121a" stroke="#4a1a14" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M28.7 167 H91.3 L92 176 H28Z" fill="#fff4e3" stroke="#4a1a14" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M28.4 171.5 H91.6" stroke="#f1b81c" stroke-width="1.8"/>
+                <path d="M52 118 L50 166 M60 118 V166 M68 118 L70 166" stroke="#7d0c12" stroke-width="1.4" opacity=".55"/>
+                <path d="M44 82 C44 76 76 76 76 82 L80 118 H40Z" fill="#f1b81c" stroke="#4a1a14" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="54" y="70" width="12" height="11" rx="3" fill="#e8b087" stroke="#4a1a14" stroke-width="1.6"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-2 50 84;3 50 84;-2 50 84" keyTimes="0.0;0.5;1.0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+                  <path d="M42 82 L58 84 L88 124 L82 150 L50 110Z" fill="#c3161f" stroke="#4a1a14" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M45 83 L52 111 L83 149" fill="none" stroke="#fff4e3" stroke-width="3"/>
+                  <path d="M47 84 L54 110 L84 147" fill="none" stroke="#f1b81c" stroke-width="1"/>
+                </g>
+                <path d="M50 80 Q60 90 70 80" fill="none" stroke="#f1b81c" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="60" cy="88" r="2.2" fill="#d4141f" stroke="#4a1a14" stroke-width="1"/>
+                <path d="M44 86 C35 96 36 106 44 112" fill="none" stroke="#4a1a14" stroke-width="9.0" stroke-linecap="round"/><path d="M44 86 C35 96 36 106 44 112" fill="none" stroke="#e8b087" stroke-width="6.2" stroke-linecap="round"/>
+                <rect x="40" y="100" width="25" height="19" rx="2.5" fill="#2f6fb0" stroke="#4a1a14" stroke-width="1.8"/>
+                <path d="M45 107 h15 M45 112 h10" stroke="#fff4e3" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="43" cy="113" r="5" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-4 76 86;16 76 86;-4 76 86" keyTimes="0.0;0.5;1.0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="0.9s" begin="0s" repeatCount="indefinite"/>
+                  <path d="M76 86 C90 88 98 78 98 64" fill="none" stroke="#4a1a14" stroke-width="9.0" stroke-linecap="round"/><path d="M76 86 C90 88 98 78 98 64" fill="none" stroke="#e8b087" stroke-width="6.2" stroke-linecap="round"/>
+                  <path d="M76 86 C82 87 86 85 89 82" fill="none" stroke="#4a1a14" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M76 86 C82 87 86 85 89 82" fill="none" stroke="#f1b81c" stroke-width="8.2" stroke-linecap="round"/>
+                  <ellipse cx="98" cy="68" rx="4.6" ry="1.9" fill="none" stroke="#f1b81c" stroke-width="2"/>
+                  <circle cx="98" cy="58" r="5.8" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                  <ellipse cx="103.5" cy="58" rx="2.3" ry="3.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.5"/>
+                  <circle cx="98" cy="58" r="4.6" fill="#e8b087"/>
+                </g>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-3 60 76;3 60 76;-3 60 76" keyTimes="0.0;0.5;1.0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3s" begin="0s" repeatCount="indefinite"/>
+                  <circle cx="60" cy="13" r="10" fill="#2a1410" stroke="#4a1a14" stroke-width="1.6"/>
+                  <ellipse cx="60" cy="44" rx="27" ry="26" fill="#2a1410"/>
+                  <circle cx="36" cy="57" r="4.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.5"/>
+                  <circle cx="84" cy="57" r="4.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.5"/>
+                  <circle cx="36" cy="64" r="2.4" fill="#f1b81c" stroke="#4a1a14" stroke-width="1"/>
+                  <circle cx="84" cy="64" r="2.4" fill="#f1b81c" stroke="#4a1a14" stroke-width="1"/>
+                  <circle cx="60" cy="53" r="24" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                  <path d="M35 51 C33 29 48 25 60 25 C72 25 87 29 85 51 C80 39 72 35 60 35 C48 35 40 39 35 51Z" fill="#2a1410"/>
+                  <g transform="translate(77 25)"><circle r="6" fill="#e0455a" stroke="#4a1a14" stroke-width="1.2"/><circle r="2.4" fill="#f1b81c"/></g>
+                  <circle cx="60" cy="41" r="2.7" fill="#d4141f"/>
+                  <path d="M43 45 Q49 41 55 45 M65 45 Q71 41 77 45" fill="none" stroke="#2a1410" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="55" rx="3.2" ry="4.2" fill="#2b1612"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.94;1" dur="4s" begin="0.5s" repeatCount="indefinite"/></ellipse>
+                  <ellipse cx="71" cy="55" rx="3.2" ry="4.2" fill="#2b1612"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.94;1" dur="4s" begin="0.5s" repeatCount="indefinite"/></ellipse>
+                  <circle cx="47.8" cy="53.4" r="1.3" fill="#fff"/><circle cx="69.8" cy="53.4" r="1.3" fill="#fff"/>
+                  <circle cx="49" cy="55" r="8.6" fill="#fff" fill-opacity=".16" stroke="#7a3b1f" stroke-width="2"/>
+                  <circle cx="71" cy="55" r="8.6" fill="#fff" fill-opacity=".16" stroke="#7a3b1f" stroke-width="2"/>
+                  <path d="M57.6 55 H62.4 M40.4 54 L36 52 M79.6 54 L84 52" stroke="#7a3b1f" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="41" cy="65" rx="5" ry="3" fill="#f08aa4" opacity=".6"/><ellipse cx="79" cy="65" rx="5" ry="3" fill="#f08aa4" opacity=".6"/>
+                  <path d="M53 66 Q60 73 67 66" fill="none" stroke="#4a1a14" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="fi" style="left:4%;top:6px;--d:4.2s;--r:-8deg"><svg viewBox="0 0 40 40"><rect x="6" y="24" width="28" height="9" rx="2" fill="#f1b81c"/><rect x="9" y="15" width="24" height="9" rx="2" fill="#fff4e3"/><rect x="7" y="6" width="22" height="9" rx="2" fill="#7ac47a"/><path d="M11 28.5 h18 M13 19.5 h14 M11 10.5 h12" stroke="#7a4a10" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="fi" style="left:7%;top:94px;--d:3.6s;--delay:.6s;--r:6deg"><svg viewBox="0 0 40 40"><circle cx="20" cy="16" r="10" fill="#ffe27a"/><rect x="15" y="26" width="10" height="7" rx="2" fill="#d9d2c0"/><path d="M20 2 V-1 M7 16 H4 M36 16 H33 M10 6 L8 4 M30 6 L32 4" stroke="#fbd54b" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="fi" style="right:4%;top:4px;width:42px;height:42px;--d:4.6s;--delay:.3s;--r:7deg"><svg viewBox="0 0 40 40"><rect x="2" y="7" width="36" height="25" rx="4" fill="#245e2e" stroke="#c98a3a" stroke-width="3"/><text x="20" y="25" text-anchor="middle" font-size="13" fill="#fff" font-family="Tiro Bangla, serif">অ আ</text></svg></div>
+          <div class="fi" style="right:7%;top:96px;--d:3.9s;--delay:1s;--r:-6deg"><svg viewBox="0 0 40 40"><path d="M6 6 h28 a4 4 0 0 1 4 4 v13 a4 4 0 0 1 -4 4 h-14 l-8 7 v-7 h-6 a4 4 0 0 1 -4 -4 v-13 a4 4 0 0 1 4 -4Z" fill="#fff4e3"/><path d="M20 22 C12 16 14 11 18 11 C19.5 11 20 12.5 20 12.5 C20 12.5 20.5 11 22 11 C26 11 28 16 20 22Z" fill="#e0455a"/></svg></div>
+          <div class="fi" style="left:3%;top:158px;width:20px;height:20px"><svg class="twinkle"  viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+          <div class="fi" style="right:3%;top:150px;width:18px;height:18px"><svg class="twinkle" style="--delay:.8s" viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+          <div class="fi" style="right:22%;top:2px;width:16px;height:16px"><svg class="twinkle" style="--delay:1.3s" viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+        </div>
         <p class="who display">দীপান্বিতা আইচ</p>
         <p class="meta">স্নাতকোত্তর শিক্ষিকা (মনোবিজ্ঞান)</p>
         <p class="meta">শিলিগুড়ি</p>
       </div>
+      <div class="join" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 35 C4 24 6 9 14 9 C17.5 9 20 12.5 20 12.5 C20 12.5 22.5 9 26 9 C34 9 36 24 20 35Z" fill="#e0455a" stroke="#b3121a" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 15 C13 12.5 15 12 16.5 12.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+      </div>
       <div class="side">
         <h3 class="display">বর পক্ষ</h3>
+        <div class="mini" aria-hidden="true">
+          <div class="mascot">
+            <svg viewBox="0 -14 120 204">
+              <ellipse cx="60" cy="184" rx="30" ry="4.5" fill="#000" opacity=".25"/>
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.6s" begin="0.3s" repeatCount="indefinite"/>
+                <ellipse cx="47" cy="181" rx="9.5" ry="4.8" fill="#4a2a1c" stroke="#4a1a14" stroke-width="1.6"/>
+                <ellipse cx="73" cy="181" rx="9.5" ry="4.8" fill="#4a2a1c" stroke="#4a1a14" stroke-width="1.6"/>
+                <path d="M37 130 H83 L88 178 H32Z" fill="#fffdf6" stroke="#8a7248" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M32.3 170 H87.7 L88 178 H32Z" fill="#f1b81c" stroke="#8a7248" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M50 134 L47 168 M60 134 V168 M70 134 L73 168" stroke="#d9cba6" stroke-width="1.4"/>
+                <path d="M42 82 C42 76 78 76 78 82 L86 138 H34Z" fill="#fffaf0" stroke="#8a7248" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M60 86 V136" stroke="#d9cba6" stroke-width="1.5"/>
+                <circle cx="60" cy="97" r="1.8" fill="#f1b81c"/><circle cx="60" cy="109" r="1.8" fill="#f1b81c"/><circle cx="60" cy="121" r="1.8" fill="#f1b81c"/>
+                <path d="M74 80 L84 85 L48 137 L38 131Z" fill="#d97a1c" stroke="#4a1a14" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M77 82 L41 133" stroke="#f1b81c" stroke-width="1.6"/>
+                <rect x="54" y="70" width="12" height="11" rx="3" fill="#e8b087" stroke="#4a1a14" stroke-width="1.6"/>
+                <path d="M54 79 L60 87 L66 79" fill="#fffaf0" stroke="#8a7248" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M46 83 C46 113 74 113 74 83" fill="none" stroke="#8a4b19" stroke-width="1"/>
+                <path d="M46 83 C46 113 74 113 74 83" fill="none" stroke="#ef7d16" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+                <path d="M42 86 C29 94 22 110 26 128" fill="none" stroke="#4a1a14" stroke-width="9.0" stroke-linecap="round"/><path d="M42 86 C29 94 22 110 26 128" fill="none" stroke="#e8b087" stroke-width="6.2" stroke-linecap="round"/>
+                <path d="M42 86 C36 90 31 96 28 102" fill="none" stroke="#8a7248" stroke-width="11" stroke-linecap="round"/>
+                <path d="M42 86 C36 90 31 96 28 102" fill="none" stroke="#fffaf0" stroke-width="8.2" stroke-linecap="round"/>
+                <rect x="13" y="128" width="47" height="6" rx="3" fill="#cfd8ea" stroke="#4a1a14" stroke-width="1.6"/>
+                <rect x="18" y="98" width="38" height="31" rx="3" fill="#1f2c47" stroke="#cfd8ea" stroke-width="2.2"/>
+                <rect x="21" y="101" width="32" height="25" rx="2" fill="#17304a"/>
+                <text x="23" y="107" font-size="4.6" fill="#7ff0e1" opacity=".75" font-family="monospace">10110 0110</text>
+                <text x="23" y="123" font-size="4.6" fill="#7ff0e1" opacity=".75" font-family="monospace">0101 11010</text>
+                <g transform="translate(37 114)">
+                  <g>
+                    <animateTransform attributeName="transform" type="scale" values="1;1.16;1" keyTimes="0;.5;1" dur="1.6s" repeatCount="indefinite"/>
+                    <path d="M0 -9 L9 -6 V1 C9 7 5 10 0 12 C-5 10 -9 7 -9 1 V-6Z" fill="#3cc7b7" stroke="#1c8f84" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M-4 1 L-1 4 L4 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <rect x="21" y="101" width="32" height="2.2" fill="#7ff0e1" opacity=".55">
+                  <animate attributeName="y" values="101;124;101" dur="2.2s" repeatCount="indefinite"/>
+                </rect>
+                <circle cx="26" cy="133" r="5" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-4 78 86;12 78 86;-4 78 86" keyTimes="0.0;0.5;1.0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.2s" begin="0s" repeatCount="indefinite"/>
+                  <path d="M78 86 C92 90 98 80 96 66" fill="none" stroke="#4a1a14" stroke-width="9.0" stroke-linecap="round"/><path d="M78 86 C92 90 98 80 96 66" fill="none" stroke="#e8b087" stroke-width="6.2" stroke-linecap="round"/>
+                  <path d="M78 86 C84 88 88 86 91 82" fill="none" stroke="#8a7248" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M78 86 C84 88 88 86 91 82" fill="none" stroke="#fffaf0" stroke-width="8.2" stroke-linecap="round"/>
+                  <path d="M92.5 58 C91.5 49 95.5 47 98 49.5 C99.5 52 99 56 98.5 59Z" fill="#e8b087" stroke="#4a1a14" stroke-width="1.6" stroke-linejoin="round"/>
+                  <circle cx="96" cy="63" r="6.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                </g>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-3 60 76;3 60 76;-3 60 76" keyTimes="0.0;0.5;1.0" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+                  <circle cx="36" cy="57" r="4.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.5"/>
+                  <circle cx="84" cy="57" r="4.2" fill="#e8b087" stroke="#4a1a14" stroke-width="1.5"/>
+                  <circle cx="60" cy="53" r="24" fill="#e8b087" stroke="#4a1a14" stroke-width="1.8"/>
+                  <path d="M35 51 C33 31 48 27 60 27 C72 27 87 31 85 51 C80 40 72 37 60 37 C48 37 40 40 35 51Z" fill="#1d120f"/>
+                  <path d="M42 33 C44 19 52 6 60 -10 C68 6 76 19 78 33 C70 30 50 30 42 33Z" fill="#fff9ee" stroke="#b8923f" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M46 27 C52 23 68 23 74 27" fill="none" stroke="#f1b81c" stroke-width="2.2"/>
+                  <path d="M50 21 L55 12 L60 21 L65 12 L70 21" fill="none" stroke="#e0b44a" stroke-width="1.3" stroke-linejoin="round"/>
+                  <circle cx="60" cy="-11" r="3.2" fill="#f1b81c" stroke="#b8923f" stroke-width="1"/>
+                  <circle cx="60" cy="42" r="2" fill="#f4c64a"/>
+                  <path d="M43 46 Q49 42 55 46 M65 46 Q71 42 77 46" fill="none" stroke="#1d120f" stroke-width="2.4" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="55" rx="3.1" ry="4.2" fill="#2b1612"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.94;1" dur="4s" begin="1.2s" repeatCount="indefinite"/></ellipse>
+                  <ellipse cx="71" cy="55" rx="3.1" ry="4.2" fill="#2b1612"><animate attributeName="ry" values="4.2;4.2;.5;4.2" keyTimes="0;.9;.94;1" dur="4s" begin="1.2s" repeatCount="indefinite"/></ellipse>
+                  <circle cx="47.9" cy="53.4" r="1.3" fill="#fff"/><circle cx="69.9" cy="53.4" r="1.3" fill="#fff"/>
+                  <rect x="39.5" y="47.5" width="19" height="15" rx="5.5" fill="#fff" fill-opacity=".16" stroke="#1c8f84" stroke-width="2.2"/>
+                  <rect x="61.5" y="47.5" width="19" height="15" rx="5.5" fill="#fff" fill-opacity=".16" stroke="#1c8f84" stroke-width="2.2"/>
+                  <path d="M58.5 54 H61.5 M39.5 53 L36 52 M80.5 53 L84 52" stroke="#1c8f84" stroke-width="2.2" stroke-linecap="round"/>
+                  <ellipse cx="41" cy="65" rx="5" ry="3" fill="#f08aa4" opacity=".6"/><ellipse cx="79" cy="65" rx="5" ry="3" fill="#f08aa4" opacity=".6"/>
+                  <path d="M53 66 Q60 73 67 66" fill="none" stroke="#4a1a14" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="fi" style="left:4%;top:6px;--d:4.1s;--r:-8deg"><svg viewBox="0 0 40 40"><circle cx="12" cy="13" r="7" fill="none" stroke="#f1b81c" stroke-width="4"/><path d="M17.5 18.5 L34 35 M27 28 l4 -4 M31.5 32.5 l4 -4" fill="none" stroke="#f1b81c" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <div class="fi" style="left:7%;top:94px;--d:3.7s;--delay:.5s;--r:6deg"><svg viewBox="0 0 40 40"><path d="M5 17 C14 8 26 8 35 17 M10 23 C16 17 24 17 30 23 M15 29 C18 26 22 26 25 29" fill="none" stroke="#fff4e3" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="34" r="2.6" fill="#fff4e3"/></svg></div>
+          <div class="fi" style="right:4%;top:4px;width:44px;height:44px;--d:4.5s;--delay:.2s;--r:6deg"><svg viewBox="0 0 40 40"><rect x="2" y="6" width="36" height="28" rx="5" fill="#25324d" stroke="#7ff0e1" stroke-width="2"/><text x="20" y="18.5" text-anchor="middle" font-size="9" fill="#7ff0e1" font-family="monospace" font-weight="bold">1011</text><text x="20" y="29.5" text-anchor="middle" font-size="9" fill="#b9fff5" font-family="monospace" font-weight="bold">0100</text></svg></div>
+          <div class="fi" style="right:7%;top:96px;--d:3.8s;--delay:1s;--r:-6deg"><svg viewBox="0 0 40 40"><rect x="2" y="8" width="36" height="24" rx="6" fill="#25324d" stroke="#cfd8ea" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-size="12" fill="#7ff0e1" font-family="monospace" font-weight="bold">&lt;/&gt;</text></svg></div>
+          <div class="fi" style="left:3%;top:158px;width:20px;height:20px"><svg class="twinkle"  viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+          <div class="fi" style="right:3%;top:150px;width:18px;height:18px"><svg class="twinkle" style="--delay:.8s" viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+          <div class="fi" style="right:22%;top:2px;width:16px;height:16px"><svg class="twinkle" style="--delay:1.3s" viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4Z" fill="#fbd54b"/></svg></div>
+        </div>
         <p class="who display">বিজয় মল্লিক</p>
         <p class="meta">সাইবার সিকিউরিটি আর্কিটেক্ট</p>
         <p class="meta">জয়গাঁও</p>
@@ -554,7 +727,15 @@
 
   // Sheets
   var current = null, opener = null;
+  var charSvgs = document.querySelectorAll('.mascot svg');
+  function charAnim(on) {
+    Array.prototype.forEach.call(charSvgs, function (sv) {
+      try { if (on && !reduce) sv.unpauseAnimations(); else sv.pauseAnimations(); } catch (e) {}
+    });
+  }
+  charAnim(false);
   function openSheet(sheet, trigger) {
+    if (sheet.id === 'introSheet') charAnim(true);
     current = sheet; opener = trigger;
     sheet.classList.add('open');
     sheet.scrollTop = 0;
@@ -565,6 +746,7 @@
   function closeSheet() {
     if (!current) return;
     current.classList.remove('open');
+    if (current.id === 'introSheet') charAnim(false);
     document.body.style.overflow = '';
     if (opener) opener.focus({ preventScroll: true });
     current = null;
